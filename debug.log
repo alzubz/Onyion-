@@ -1,0 +1,34 @@
+POST: Array
+(
+)
+
+POST: Array
+(
+)
+
+POST: Array
+(
+)
+
+POST: Array
+(
+)
+
+POST: Array
+(
+    [fullName] => Zubayr
+    [email] => zubayr@gmail.com
+    [role] => student
+    [password] => 123456789012
+    [adminKey] => 
+)
+
+POST: Array
+(
+    [fullName] => Zubairu
+    [email] => zubairu@gmail.com
+    [role] => teacher
+    [password] => 123456789123
+    [adminKey] => 
+)
+

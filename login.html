@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oniyon | Community Login</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Boxicons -->
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+:root {
+    --bg-dark: #050505;
+    --bg-panel: #0b0b0b;
+    --red-main: #b11226;
+    --red-soft: rgba(177,18,38,0.45);
+    --text-muted: #cfcfcf;
+    --text-main: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text-main);
+    background: radial-gradient(circle at top, #1a1a1a 0%, #000 70%);
+    position: relative;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: var(--red-main);
+    filter: blur(200px);
+    opacity: 0.35;
+    top: -150px;
+    right: -150px;
+    z-index: 0;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: var(--red-main);
+    filter: blur(300px);
+    opacity: 0.25;
+    bottom: -200px;
+    left: -200px;
+    z-index: 0;
+}
+
+.login-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    padding: 20px;
+}
+
+.brand-panel {
+    flex: 1 1 50%;
+    background: linear-gradient(160deg, rgba(177,18,38,0.25), rgba(0,0,0,0.95));
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--text-main);
+    border-radius: 25px 0 0 25px;
+    margin-right: 0;
+}
+
+.brand-panel h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+.brand-panel p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 420px;
+    margin-top: 1rem;
+}
+
+.brand-panel .features {
+    margin-top: 3rem;
+    font-size: 1rem;
+}
+
+.brand-panel .features i {
+    margin-right: 8px;
+    color: var(--red-main);
+}
+
+.login-card {
+    flex: 1 1 400px;
+    background: rgba(15,15,15,0.85);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0 25px 25px 0;
+    padding: 3rem 2rem;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.75);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-card .brand {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.form-floating input {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text-main);
+}
+
+.form-floating label {
+    color: #aaa;
+}
+
+.form-floating input:focus {
+    background: rgba(0,0,0,0.85);
+    border-color: var(--red-main);
+    box-shadow: none;
+    color: #fff;
+}
+
+.btn-login {
+    background: linear-gradient(135deg, var(--red-main), #7d0c1a);
+    border: none;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 0.9rem;
+    transition: 0.3s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(177,18,38,0.45);
+}
+
+a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover { color: var(--red-main); }
+
+/* Tablet Styles (768px to 991px) */
+@media (max-width: 991px) {
+    body {
+        padding: 15px;
+        overflow-y: auto;
+    }
+    
+    .login-wrapper {
+        flex-direction: column;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .brand-panel {
+        display: flex;
+        border-radius: 25px 25px 0 0;
+        margin-right: 0;
+        margin-bottom: 0;
+        padding: 3rem 2rem;
+        text-align: center;
+        align-items: center;
+    }
+    
+    .brand-panel h1 {
+        font-size: 2.5rem;
+    }
+    
+    .brand-panel p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .login-card {
+        border-radius: 0 0 25px 25px;
+        padding: 2.5rem 2rem;
+    }
+    
+    body::before,
+    body::after {
+        width: 400px;
+        height: 400px;
+    }
+    
+    body::before {
+        top: -100px;
+        right: -100px;
+        filter: blur(150px);
+    }
+    
+    body::after {
+        bottom: -100px;
+        left: -100px;
+        filter: blur(200px);
+    }
+}
+
+/* Mobile Styles (up to 767px) */
+@media (max-width: 767px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+        min-height: auto;
+        overflow-y: auto;
+    }
+    
+    .login-wrapper {
+        padding: 10px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .brand-panel {
+        padding: 2rem 1.5rem;
+        border-radius: 20px 20px 0 0;
+    }
+    
+    .brand-panel h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .brand-panel p {
+        font-size: 1rem;
+        max-width: 100%;
+    }
+    
+    .brand-panel .features {
+        margin-top: 2rem;
+        font-size: 0.95rem;
+    }
+    
+    .login-card {
+        padding: 2rem 1.5rem;
+        border-radius: 0 0 20px 20px;
+    }
+    
+    .login-card .brand {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    h3.fw-bold {
+        font-size: 1.5rem;
+    }
+    
+    .form-floating {
+        margin-bottom: 1rem;
+    }
+    
+    .btn-login {
+        padding: 0.8rem;
+        font-size: 1rem;
+    }
+    
+    body::before,
+    body::after {
+        width: 300px;
+        height: 300px;
+    }
+    
+    body::before {
+        top: -50px;
+        right: -50px;
+        filter: blur(100px);
+    }
+    
+    body::after {
+        bottom: -50px;
+        left: -50px;
+        filter: blur(150px);
+    }
+}
+
+/* Small Mobile (up to 375px) */
+@media (max-width: 375px) {
+    .brand-panel {
+        padding: 1.5rem 1rem;
+    }
+    
+    .brand-panel h1 {
+        font-size: 1.75rem;
+    }
+    
+    .brand-panel p {
+        font-size: 0.9rem;
+    }
+    
+    .login-card {
+        padding: 1.5rem 1rem;
+    }
+    
+    .login-card .brand {
+        font-size: 1.3rem;
+    }
+    
+    h3.fw-bold {
+        font-size: 1.3rem;
+    }
+    
+    .form-floating input,
+    .form-floating label {
+        font-size: 0.9rem;
+    }
+    
+    .btn-login {
+        padding: 0.7rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Fix for iPhone landscape */
+@media (max-width: 991px) and (orientation: landscape) {
+    body {
+        align-items: flex-start;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    
+    .login-wrapper {
+        max-width: 90%;
+    }
+    
+    .brand-panel,
+    .login-card {
+        padding: 1.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <!-- LEFT BRAND -->
+    <div class="brand-panel">
+        <div>
+            <h1>Oni<span style="color:var(--red-main)">yon</span></h1>
+            <p class="mt-4">
+                A private school social network where students and teachers
+                communicate, collaborate, and stay connected — safely and securely.
+            </p>
+
+            <div class="features mt-5 text-white">
+                <p><i class='bx bx-message-dots'></i> Posts & Discussions</p>
+                <p><i class='bx bx-group'></i> Classroom Communities</p>
+                <p><i class='bx bx-lock-alt'></i> Verified School Access</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT LOGIN -->
+    <div class="login-card text-center">
+        <div class="brand mb-4">
+            <i class='bx bxs-message-rounded-dots'></i> Oniyon
+        </div>
+
+        <h3 class="fw-bold mb-2">Welcome Back</h3>
+        <p class="mb-4 text-white">
+            Sign in to connect with your school community
+        </p>
+
+        <form onsubmit="handleLogin(event)">
+            <div class="form-floating mb-3">
+                <input type="email" id="email" class="form-control" placeholder="Email" required>
+                <label>School Email</label>
+            </div>
+
+            <div class="form-floating mb-4">
+                <input type="password" id="password" class="form-control" placeholder="Password" required>
+                <label>Password</label>
+            </div>
+
+            <button type="submit" class="btn btn-login w-100 mb-3">
+                Enter Community
+            </button>
+        </form>
+
+        <p class="small text-white">
+            New to Oniyon? <a href="register.html">Join your school</a>
+        </p>
+    </div>
+
+</div>
+
+<script>
+async function handleLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    let formData = new FormData();
+    formData.append("email", email);
+    formData.append("password", password);
+
+    try {
+        const response = await fetch("http://localhost/oniyon/backend/login.php", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.status !== "success") {
+            Swal.fire({
+                icon: "error",
+                title: "Login Failed",
+                text: result.message || "Invalid credentials",
+                confirmButtonColor: "#b11226",
+                background: "#050505",
+                color: "#ffffff"
+            });
+            return;
+        }
+
+        sessionStorage.setItem("oniyon_user", JSON.stringify(result.user));
+
+        if (result.user.role === "student") location.href = "student-dashboard.html";
+        else if (result.user.role === "teacher") location.href = "teacher-dashboard.html";
+        else if (result.user.role === "admin") location.href = "admin-dashboard.html";
+
+    } catch {
+        Swal.fire({
+            icon: "error",
+            title: "Server Error",
+            text: "Unable to connect to the platform.",
+            confirmButtonColor: "#b11226",
+            background: "#050505",
+            color: "#ffffff"
+        });
+    }
+}
+</script>
+
+</body>
+</html>

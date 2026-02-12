@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Oniyon | Teacher Community</title>
+
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+<style>
+:root {
+    --bg-main: #1a1a1a;
+    --bg-panel: #0b0b0b;
+    --accent: #b11226;
+    --accent-dark: #7d0c1a;
+    --text-main: #ffffff;
+    --text-muted: #cfcfcf;
+    --radius-card: 18px;
+    --radius-btn: 50px;
+    --transition: all 0.3s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #1a1a1a 0%, #000 70%);
+    color: var(--text-main);
+    font-family: "Inter", system-ui, sans-serif;
+    min-height: 100vh;
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: rgba(5, 5, 5, .95);
+    border-right: 1px solid rgba(255, 255, 255, .08);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.sidebar-logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.sidebar-logo span {
+    color: #fff;
+}
+
+.sidebar-nav a,
+.sidebar-footer a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 50px;
+    color: var(--text-muted);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* MAIN */
+.dashboard-main {
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+.dashboard-top {
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* TABS */
+.tab-content {
+    display: none;
+}
+
+/* BOX */
+.neo-box {
+    background: rgba(11, 11, 11, .9);
+    border-radius: var(--radius-card);
+    border: 1px solid rgba(255, 255, 255, .08);
+    padding: 30px;
+    transition: var(--transition);
+}
+
+.neo-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* WELCOME CARD */
+.welcome-card h2 {
+    font-size: 2rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* CHAT / DM */
+.chat-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    height: 70vh;
+    gap: 15px;
+    transition: grid-template-columns 0.3s ease;
+}
+
+.chat-layout.chat-open {
+    grid-template-columns: 250px 1fr;
+}
+
+.chat-layout.chat-closed {
+    grid-template-columns: 1fr;
+}
+
+.chat-layout.chat-closed .chat-rooms {
+    grid-column: 1 / -1;
+}
+
+.chat-layout.chat-closed .chat-window {
+    display: none !important;
+}
+
+.chat-rooms,
+.dm-users {
+    background: rgba(0, 0, 0, .5);
+    border-radius: 12px;
+    padding: 15px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.dm-users {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, .5);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    min-height: 200px;
+}
+
+.message {
+    margin-bottom: 12px;
+}
+
+.message b {
+    color: var(--accent);
+}
+
+/* Chat input styling */
+.chat-input {
+    display: flex;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 0.95rem;
+    border-radius: 25px;
+    margin-right: 10px;
+}
+
+.chat-input input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.chat-input button {
+    background: var(--accent);
+    border: none;
+    padding: 12px 25px;
+    color: #fff;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.95rem;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-input button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+.chat-input button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Close Chat Button */
+.close-chat-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: var(--transition);
+    margin-left: 10px;
+}
+
+.close-chat-btn:hover {
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Chat Header */
+.chat-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
+    justify-content: space-between;
+}
+
+.chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.chat-channel-name {
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: white;
+}
+
+.channel-member-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+}
+
+.channel-member-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Chat Header with Section Title */
+.chat-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chat-header-container h2 {
+    font-size: 1.4rem;
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+    flex: 1;
+}
+
+/* Members Search */
+.member-search {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, .3);
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+.member-search i {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+.member-search input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* Members List */
+.members-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Member Item */
+.member-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, .3);
+    padding: 12px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.member-item:hover {
+    background: var(--accent-dark);
+}
+
+/* Member Info */
+.member-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.member-info .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.status-online {
+    background: #4cd137;
+    box-shadow: 0 0 8px rgba(76, 209, 55, 0.5);
+}
+
+.status-offline {
+    background: #aaa;
+}
+
+/* Member Name + Role */
+.member-info .name-role {
+    display: flex;
+    flex-direction: column;
+}
+
+.member-info .name-role b {
+    color: #fff;
+}
+
+.member-info .name-role span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Container around members list */
+.members-list-container {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 10px;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+/* MEMBERS HEADER */
+.members-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.members-subtitle {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+/* TABLE HEADER */
+.members-table-header {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr 0.8fr;
+    padding: 14px 20px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 50px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+/* TABLE BODY */
+.members-table {
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* MEMBER ROW */
+.member-row {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr 0.8fr;
+    align-items: center;
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.member-row:first-child {
+    border-top: none;
+}
+
+.member-row:hover {
+    background: rgba(177, 18, 38, .15);
+}
+
+/* NAME + STATUS DOT */
+.member-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* MESSAGE BUTTON */
+.message-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.message-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.action-btn {
+    padding: 10px 20px;
+    border-radius: var(--radius-btn);
+    background: var(--accent);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.action-btn:hover {
+    background: var(--accent-dark);
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: var(--bg-panel);
+    border-radius: var(--radius-card);
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.modal-content h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.modal-content input {
+    padding: 12px;
+    border-radius: var(--radius-btn);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #fff;
+    outline: none;
+    font-size: 1rem;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.modal-buttons .message-btn {
+    flex: 1;
+}
+
+/* Message styling */
+.message {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.message:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.message button {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.message:hover button {
+    opacity: 1;
+}
+
+/* Clean DM Users List */
+.dm-users-header {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.dm-users-header h4 {
+    color: var(--accent);
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.dm-users-count {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.dm-users-search {
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dm-search-input {
+    width: 100%;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.dm-search-input::placeholder {
+    color: #888;
+}
+
+.dm-users-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 5px;
+    min-height: 300px;
+}
+
+.dm-user-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: var(--transition);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.dm-user-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+}
+
+.dm-user-item.active {
+    background: rgba(177, 18, 38, 0.2);
+    border-left: 3px solid var(--accent);
+}
+
+.dm-user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.dm-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dm-user-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+
+.dm-user-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dm-user-time {
+    font-size: 0.75rem;
+    color: #888;
+    margin-left: 8px;
+}
+
+.dm-user-details {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dm-user-role {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.dm-user-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+}
+
+.dm-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.dm-status-dot.online {
+    background: #4cd137;
+    box-shadow: 0 0 8px rgba(76, 209, 55, 0.5);
+}
+
+.dm-status-dot.offline {
+    background: #aaa;
+}
+
+/* DM Chat Window */
+.dm-chat-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.dm-chat-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.dm-chat-user-info {
+    flex: 1;
+}
+
+.dm-chat-user-name {
+    font-weight: 500;
+    font-size: 1rem;
+    color: white;
+}
+
+.dm-chat-user-status {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* DM Messages */
+.dm-message-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    height: calc(100% - 120px);
+    overflow-y: auto;
+    flex: 1;
+    min-height: 200px;
+}
+
+.dm-message {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    position: relative;
+    animation: messageAppear 0.3s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dm-message.sent {
+    background: rgba(177, 18, 38, 0.25);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.dm-message.received {
+    background: rgba(255, 255, 255, 0.08);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.dm-message-content {
+    color: white;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.dm-message-time {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: right;
+    margin-top: 4px;
+}
+
+.dm-message-sender {
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 3px;
+    font-weight: 500;
+}
+
+/* Empty state */
+.dm-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 40px 20px;
+    flex: 1;
+    min-height: 300px;
+}
+
+.dm-empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.dm-empty-state h4 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+.dm-empty-state p {
+    font-size: 0.9rem;
+    max-width: 300px;
+}
+
+/* FIX FOR MESSAGES TAB LAYOUT */
+#messages-tab .chat-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: 70vh;
+    gap: 15px;
+    min-height: 600px;
+}
+
+#messages-tab .chat-layout.dm-open {
+    grid-template-columns: 280px 1fr;
+}
+
+#messages-tab .chat-layout.dm-closed {
+    grid-template-columns: 1fr;
+}
+
+#messages-tab .chat-layout.dm-closed .dm-users {
+    grid-column: 1 / -1;
+}
+
+#messages-tab .chat-layout.dm-closed .chat-window {
+    display: none !important;
+}
+
+#messages-tab .neo-box {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 180px);
+    min-height: 600px;
+    overflow: hidden;
+}
+
+#messages-tab .neo-box h3 {
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+#messages-tab .neo-box>.chat-layout {
+    flex: 1;
+    min-height: 0;
+}
+
+/* DM Close Button */
+.close-dm-btn {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.close-dm-btn:hover {
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Channel item */
+.channel-item {
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    transition: var(--transition);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.channel-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+}
+
+.channel-item.active {
+    background: rgba(177, 18, 38, 0.2);
+    color: #fff;
+    border-left: 3px solid var(--accent);
+}
+
+.channel-item i {
+    font-size: 1.1rem;
+}
+
+.channel-actions {
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.channel-item:hover .channel-actions {
+    opacity: 1;
+}
+
+.channel-action-btn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.channel-action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Settings tab */
+#settings-tab input {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius-btn);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+/* Modal search container */
+.search-container {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+.search-container i {
+    color: var(--text-muted);
+}
+
+.search-container input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    outline: none;
+}
+
+/* Current members list in modal */
+.current-members-list {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.current-member-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.current-member-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remove-member-btn {
+    background: transparent;
+    border: 1px solid #ff6b6b;
+    color: #ff6b6b;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.remove-member-btn:hover {
+    background: #ff6b6b;
+    color: white;
+}
+
+/* Members list modal */
+.members-list-modal {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.member-item-modal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.member-info-modal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.member-actions-modal {
+    display: flex;
+    gap: 5px;
+}
+
+.add-member-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.add-member-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Green color for "You" in messages */
+.you-name {
+    color: #4cd137 !important;
+}
+
+.message b.you-name {
+    color: #4cd137 !important;
+}
+
+.dm-message-sender.you-name {
+    color: #4cd137 !important;
+}
+
+/* Delete button in messages */
+.dm-delete-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: var(--transition);
+    opacity: 0;
+}
+
+.dm-message:hover .dm-delete-btn {
+    opacity: 1;
+}
+
+.dm-delete-btn:hover {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-dark);
+}
+
+/* Mobile Menu */
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--accent);
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-menu-toggle i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .chat-layout {
+        grid-template-columns: 220px 1fr;
+    }
+    
+    .chat-layout.chat-open {
+        grid-template-columns: 220px 1fr;
+    }
+    
+    #messages-tab .chat-layout {
+        grid-template-columns: 240px 1fr;
+    }
+    
+    #messages-tab .chat-layout.dm-open {
+        grid-template-columns: 240px 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -280px;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        transition: var(--transition);
+    }
+    
+    .sidebar.active {
+        left: 0;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+    
+    .dashboard-main {
+        padding: 80px 15px 15px;
+    }
+    
+    .chat-layout {
+        grid-template-columns: 1fr !important;
+        height: auto;
+        min-height: 500px;
+    }
+    
+    .chat-layout.chat-open,
+    .chat-layout.chat-closed {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .chat-rooms {
+        height: 300px;
+        margin-bottom: 15px;
+    }
+    
+    #messages-tab .chat-layout {
+        grid-template-columns: 1fr !important;
+        height: auto;
+    }
+    
+    #messages-tab .chat-layout.dm-open,
+    #messages-tab .chat-layout.dm-closed {
+        grid-template-columns: 1fr !important;
+    }
+    
+    #messages-tab .dm-users {
+        height: 350px;
+        margin-bottom: 15px;
+    }
+    
+    .chat-window#chatWindow.active,
+    .chat-window#dmWindow.active {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1002;
+        background: var(--bg-main);
+        border-radius: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-main {
+        padding: 70px 10px 10px;
+    }
+    
+    .neo-box {
+        padding: 15px;
+    }
+    
+    .chat-layout {
+        min-height: 400px;
+    }
+    
+    .chat-rooms {
+        height: 250px;
+    }
+    
+    .modal-content {
+        padding: 20px;
+        width: 95%;
+    }
+}
+
+/* Create Channel Button */
+.create-channel-btn {
+    width: 100%;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* No Channels Message */
+.no-channels {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+}
+
+.no-channels i {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+.no-channels p {
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Mobile Menu Toggle Button -->
+<div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+    <i class='bx bx-menu'></i>
+</div>
+
+<!-- Mobile Menu Overlay -->
+<div class="sidebar-overlay" onclick="closeMobileMenu()"></div>    
+    
+<div class="dashboard-layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <i class='bx bxs-graduation'></i> Oni<span>yon</span>
+    </div>
+
+<!-- Navigation -->
+<nav class="sidebar-nav">
+    <a class="active" onclick="switchTab('dashboard',this)">
+        <i class='bx bx-home'></i> Overview
+    </a>
+    <a onclick="switchTab('members',this)">
+        <i class='bx bx-group'></i> Members
+    </a>
+    <a onclick="switchTab('chat',this)">
+        <i class='bx bx-chat'></i> Discussions
+    </a>
+    <a onclick="switchTab('messages',this)">
+        <i class='bx bx-envelope'></i> Messages
+    </a>
+</nav>
+
+    <div class="sidebar-footer">
+        <a onclick="switchTab('settings',this)">
+            <i class='bx bx-cog'></i> Settings
+        </a>
+        <a onclick="logout()">
+            <i class='bx bx-log-out'></i> Logout
+        </a>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="dashboard-main">
+<header class="dashboard-top" id="greeting">Hello, <b>Teacher</b></header>
+
+<!-- OVERVIEW -->
+<section id="dashboard-tab" class="tab-content neo-box welcome-card">
+    <h2 id="welcome-title">Welcome to Oniyon</h2>
+    <p id="welcome-msg">Connect with your school community, share updates, and engage with fellow teachers in a collaborative environment.</p>
+</section>
+
+<!-- MEMBERS -->
+<section id="members-tab" class="tab-content neo-box" style="display:none">
+    <div class="members-header">
+        <h3>Members</h3>
+        <div class="member-search">
+            <i class='bx bx-search'></i>
+            <input type="text" id="memberSearch" placeholder="Search Members">
+        </div>
+    </div>
+
+    <h4 class="members-subtitle">Active Members</h4>
+
+    <!-- Table Header -->
+    <div class="members-table-header">
+        <span>Name</span>
+        <span>Role</span>
+        <span>Message</span>
+        <span>Status</span>
+    </div>
+
+    <!-- Members List -->
+    <div class="members-table" id="membersList">
+        <!-- Rows inserted dynamically -->
+    </div>
+</section>
+
+<!-- DISCUSSIONS (CHAT) -->
+<section id="chat-tab" class="tab-content neo-box" style="display:none">
+    <div class="chat-header-container">
+        <h2 class="section-title">Discussion Rooms</h2>
+    </div>
+
+    <div class="chat-layout chat-closed" id="mainChatLayout">
+        <!-- CHANNELS LIST -->
+        <div class="chat-rooms" id="chatChannels">
+            <button class="message-btn create-channel-btn" onclick="openCreateChannel()">
+                <i class='bx bx-plus'></i> Create Channel
+            </button>
+            <!-- Channels will be loaded here -->
+            <div class="no-channels" id="noChannels" style="display: none;">
+                <i class='bx bx-message-square-detail'></i>
+                <p>No channels yet. Create one to start discussing!</p>
+            </div>
+        </div>
+
+        <!-- CHAT WINDOW -->
+        <div class="chat-window" id="chatWindow" style="display:none;">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-channel-name" id="chatChannelName">Select a channel</div>
+                    <button class="channel-member-btn" id="manageMembersBtn" onclick="openAddMembersModal()" style="display: none;">
+                        <i class='bx bx-user-plus'></i> Add Members
+                    </button>
+                </div>
+                <button class="close-chat-btn" onclick="closeChat()" title="Close chat">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input id="chatInput" placeholder="Type your message">
+                <button id="chatSendBtn" onclick="sendChat()">Send</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MESSAGES (DMs) -->
+<section id="messages-tab" class="tab-content neo-box" style="display:none">
+    <h3>Messages</h3>
+    
+    <div class="chat-layout dm-closed" id="dmChatLayout">
+        <!-- USER LIST FOR DMs -->
+        <div class="dm-users">
+            <div class="dm-users-header">
+                <h4>Conversations</h4>
+                <div class="dm-users-count" id="dmUsersCount">0 contacts</div>
+            </div>
+            
+            <div class="dm-users-search">
+                <input type="text" class="dm-search-input" id="dmSearchInput" placeholder="Search contacts...">
+            </div>
+            
+            <div class="dm-users-list" id="dmUsersList">
+                <div class="dm-empty-state">
+                    <i class='bx bx-user-voice'></i>
+                    <h4>No Conversations</h4>
+                    <p>Start a conversation by selecting a user from the Members tab or clicking on a contact below.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DM CHAT WINDOW -->
+        <div class="chat-window" id="dmWindow" style="display:none;">
+            <div class="dm-chat-header">
+                <div class="dm-chat-avatar" id="dmChatAvatar">U</div>
+                <div class="dm-chat-user-info">
+                    <div class="dm-chat-user-name" id="dmChattingWith">Select a user</div>
+                    <div class="dm-chat-user-status" id="dmChatStatus">
+                        <span class="dm-status-dot offline"></span>
+                        <span>Offline</span>
+                    </div>
+                </div>
+                <button class="close-dm-btn" onclick="closeDMChat()" title="Close conversation">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+            
+            <div class="dm-message-container" id="dmMessages">
+                <div class="dm-empty-state">
+                    <i class='bx bx-conversation'></i>
+                    <h4>No Messages Yet</h4>
+                    <p>Say hello to start a conversation!</p>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input id="dmInput" placeholder="Type your message..." disabled>
+                <button id="dmSendBtn" onclick="sendDM()" disabled>
+                    <i class='bx bx-send'></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings-tab" class="tab-content neo-box" style="display:none">
+    <h3>Settings</h3>
+    <input type="text" placeholder="Full Name"><br><br>
+    <input type="email" placeholder="Email"><br><br>
+    <button class="action-btn">Save</button>
+</section>
+
+</main>
+</div>
+
+<!-- CREATE CHANNEL MODAL -->
+<div id="createChannelModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <h3>Create Channel</h3>
+        <input type="text" id="newChannelName" placeholder="Channel name">
+        <div class="modal-buttons">
+            <button class="message-btn" id="createChannelBtn">Create</button>
+            <button class="message-btn" id="cancelChannelBtn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ADD MEMBERS TO CHANNEL MODAL -->
+<div id="addMembersModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <h3 id="addMembersTitle">Add Members to Channel</h3>
+        
+        <div class="search-container">
+            <i class='bx bx-search'></i>
+            <input type="text" id="addMemberSearch" placeholder="Search members to add...">
+        </div>
+        
+        <div class="current-members-list" id="currentMembersList">
+            <!-- Current members will be loaded here -->
+        </div>
+        
+        <div class="members-list-modal" id="addMembersList">
+            <!-- Available members will be loaded here -->
+        </div>
+        
+        <div class="modal-buttons">
+            <button class="message-btn" id="closeAddMembersBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Security utility functions
+const Security = {
+    // Sanitize HTML input to prevent XSS
+    sanitize: function(text) {
+        if (typeof text !== 'string') return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    },
+
+    // Escape special characters for HTML
+    escapeHtml: function(text) {
+        if (typeof text !== 'string') return '';
+        return text
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    },
+
+    // Validate user ID
+    validateUserId: function(id) {
+        const num = parseInt(id, 10);
+        return !isNaN(num) && num > 0 ? num : 0;
+    },
+
+    // Validate text input
+    validateText: function(text, maxLength = 1000) {
+        if (typeof text !== 'string') return '';
+        const trimmed = text.trim();
+        return trimmed.length > maxLength ? trimmed.substring(0, maxLength) : trimmed;
+    }
+};
+
+// Authentication check
+function checkAuth() {
+    const user = getUser();
+    if (!user || !user.id) {
+        alert("Please log in to continue.");
+        window.location.href = "../index.html";
+        return false;
+    }
+    return true;
+}
+
+// Get user from sessionStorage
+function getUser() {
+    try {
+        const userData = sessionStorage.getItem("oniyon_user");
+        return userData ? JSON.parse(userData) : null;
+    } catch(e) {
+        console.error("Failed to parse user data:", e);
+        return null;
+    }
+}
+
+// Get current user ID safely
+function getUserId() {
+    const user = getUser();
+    return user && user.id ? Security.validateUserId(user.id) : 0;
+}
+
+// ---------------------------
+// MOBILE MENU FUNCTIONS
+// ---------------------------
+function toggleMobileMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    const toggleBtn = document.querySelector('.mobile-menu-toggle i');
+    
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+    
+    // Change icon
+    if (sidebar.classList.contains('active')) {
+        toggleBtn.className = 'bx bx-x';
+    } else {
+        toggleBtn.className = 'bx bx-menu';
+    }
+}
+
+function closeMobileMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    const toggleBtn = document.querySelector('.mobile-menu-toggle i');
+    
+    sidebar.classList.remove('active');
+    overlay.classList.remove('active');
+    toggleBtn.className = 'bx bx-menu';
+}
+
+// Close mobile menu when clicking on a navigation link
+document.querySelectorAll('.sidebar-nav a, .sidebar-footer a').forEach(link => {
+    link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+            closeMobileMenu();
+        }
+    });
+});
+
+// Close mobile menu on window resize if screen becomes larger
+window.addEventListener('resize', function() {
+    if (window.innerWidth > 768) {
+        closeMobileMenu();
+    }
+});
+
+// Close mobile menu with Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeMobileMenu();
+    }
+});
+
+// ---------------------------
+// DISCUSSIONS CHAT FUNCTIONS
+// ---------------------------
+let currentChannel = null;
+
+// Function to close the discussions chat
+function closeChat() {
+    const chatWindow = document.getElementById("chatWindow");
+    const chatLayout = document.getElementById("mainChatLayout");
+    
+    if (chatWindow) {
+        chatWindow.style.display = "none";
+    }
+    
+    if (chatLayout) {
+        chatLayout.classList.remove("chat-open");
+        chatLayout.classList.add("chat-closed");
+    }
+    
+    // Remove active class from all channels
+    document.querySelectorAll("#chatChannels .channel-item").forEach(channel => {
+        channel.classList.remove("active");
+    });
+    
+    // Reset current channel
+    currentChannel = null;
+    
+    // Disable input and send button
+    const chatInput = document.getElementById("chatInput");
+    const chatSendBtn = document.getElementById("chatSendBtn");
+    if (chatInput) {
+        chatInput.disabled = true;
+        chatInput.value = '';
+        chatInput.placeholder = "Select a channel first";
+    }
+    if (chatSendBtn) chatSendBtn.disabled = true;
+    
+    // Hide manage members button
+    const manageMembersBtn = document.getElementById("manageMembersBtn");
+    if (manageMembersBtn) {
+        manageMembersBtn.style.display = 'none';
+    }
+}
+
+// Function to open chat for a selected channel
+function openChat(channelId, channelName, element) {
+    if (!checkAuth()) return;
+    
+    const safeChannelId = Security.validateUserId(channelId);
+    const safeChannelName = Security.escapeHtml(channelName || '');
+    
+    if (!safeChannelId) {
+        alert("Invalid channel selected.");
+        return;
+    }
+    
+    currentChannel = {id: safeChannelId, name: safeChannelName};
+
+    // Remove active class from all channels and add to selected
+    document.querySelectorAll("#chatChannels .channel-item").forEach(channel => {
+        channel.classList.remove("active");
+    });
+    if (element) element.classList.add("active");
+
+    // Show chat window and update layout
+    const chatWindow = document.getElementById("chatWindow");
+    const chatLayout = document.getElementById("mainChatLayout");
+    
+    if (chatWindow) {
+        chatWindow.style.display = "flex";
+    }
+    
+    if (chatLayout) {
+        chatLayout.classList.remove("chat-closed");
+        chatLayout.classList.add("chat-open");
+    }
+
+    // Update chat header
+    const chatChannelName = document.getElementById("chatChannelName");
+    if (chatChannelName) {
+        chatChannelName.textContent = `# ${safeChannelName}`;
+    }
+
+    // Enable input and send button
+    const chatInput = document.getElementById("chatInput");
+    const chatSendBtn = document.getElementById("chatSendBtn");
+    if (chatInput) {
+        chatInput.disabled = false;
+        chatInput.placeholder = `Message #${safeChannelName}`;
+        chatInput.dataset.channelId = safeChannelId;
+        chatInput.focus();
+    }
+    if (chatSendBtn) chatSendBtn.disabled = false;
+
+    // Show manage members button only if user is the creator
+    const manageMembersBtn = document.getElementById("manageMembersBtn");
+    if (manageMembersBtn && element) {
+        const createdBy = element.dataset.createdBy;
+        const userId = getUserId();
+        if (userId && Number(createdBy) === Number(userId)) {
+            manageMembersBtn.style.display = 'flex';
+            manageMembersBtn.onclick = () => openAddMembersModal(safeChannelId, safeChannelName);
+        } else {
+            manageMembersBtn.style.display = 'none';
+        }
+    }
+    
+    // Load messages for this channel
+    loadMessages(safeChannelId);
+}
+
+// ---------------------------
+// USER GREETING
+// ---------------------------
+function initUserGreeting() {
+    const user = getUser();
+    
+    if (!user || !user.id) {
+        console.warn("No user found, using default greeting");
+        greetingEl.innerHTML = "Hello, <b>Teacher</b>";
+        welcomeTitleEl.textContent = "Welcome to Oniyon!";
+        welcomeMsgEl.textContent = "Connect with your school community, share updates, and engage with fellow teachers in a collaborative environment.";
+        return;
+    }
+    
+    const userId = Security.validateUserId(user.id);
+    if (!userId) {
+        greetingEl.innerHTML = "Hello, <b>Teacher</b>";
+        return;
+    }
+    
+    // Use safe fetch with error handling
+    fetch(`../backend/get_teacher.php?id=${userId}`)
+        .then(res => {
+            if (!res.ok) throw new Error('Network response was not ok');
+            return res.json();
+        })
+        .then(data => {
+            if (data.status === 'success') {
+                const teacherName = Security.escapeHtml(data.teacher.full_name);
+                greetingEl.innerHTML = `Hello, <b>Teacher (${teacherName})</b>`;
+                welcomeTitleEl.textContent = `Welcome, ${teacherName}!`;
+                welcomeMsgEl.textContent = "Connect with your school community, share updates, and engage with fellow teachers in a collaborative environment.";
+            } else {
+                greetingEl.innerHTML = "Hello, <b>Teacher</b>";
+            }
+        })
+        .catch(err => {
+            console.error("Fetch failed:", err);
+            greetingEl.innerHTML = "Hello, <b>Teacher</b>";
+        });
+}
+
+const greetingEl = document.getElementById("greeting");
+const welcomeTitleEl = document.getElementById("welcome-title");
+const welcomeMsgEl = document.getElementById("welcome-msg");
+
+// ---------------------------
+// TAB SWITCHING
+// ---------------------------
+function switchTab(tab, link){
+    if (!checkAuth()) return;
+    
+    document.querySelectorAll('.tab-content').forEach(t=>t.style.display='none');
+    document.getElementById(tab+'-tab').style.display='block';
+    document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
+    if (link) link.classList.add('active');
+    
+    // Store current tab in sessionStorage
+    sessionStorage.setItem('current_tab', Security.sanitize(tab));
+    
+    // Close mobile menu if open
+    if (window.innerWidth <= 768) {
+        closeMobileMenu();
+    }
+    
+    // Load/refresh DM users when switching to messages tab
+    if (tab === 'messages') {
+        loadDMUsers();
+        const dmSearchInput = document.getElementById('dmSearchInput');
+        if (dmSearchInput) dmSearchInput.value = '';
+        
+        // Close any open DM chat
+        closeDMChat();
+    }
+    
+    // Load channels when switching to chat tab
+    if (tab === 'chat') {
+        loadChannels();
+        
+        // Close any open chat
+        closeChat();
+    }
+    
+    // Load members when switching to members tab
+    if (tab === 'members') {
+        loadMembers();
+    }
+}
+
+// ---------------------------
+// LOGOUT
+// ---------------------------
+function logout(){ 
+    // Clear all session storage items
+    sessionStorage.removeItem("oniyon_user");
+    sessionStorage.removeItem("current_tab");
+    sessionStorage.removeItem("csrf_token");
+    alert("Logged out"); 
+    window.location.href = "../index.html";
+}
+
+// ---------------------------
+// CSRF TOKEN MANAGEMENT
+// ---------------------------
+let csrfToken = generateCSRFToken();
+
+function generateCSRFToken() {
+    const token = sessionStorage.getItem('csrf_token');
+    if (token) return token;
+    
+    const newToken = 'csrf_' + Math.random().toString(36).substr(2) + '_' + Date.now();
+    sessionStorage.setItem('csrf_token', newToken);
+    return newToken;
+}
+
+// Safe fetch wrapper with CSRF protection
+async function safeFetch(url, options = {}) {
+    const defaultOptions = {
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': csrfToken
+        }
+    };
+    
+    const mergedOptions = {
+        ...defaultOptions,
+        ...options,
+        headers: {
+            ...defaultOptions.headers,
+            ...options.headers
+        }
+    };
+    
+    try {
+        const response = await fetch(url, mergedOptions);
+        
+        if (response.status === 403) {
+            // CSRF token might be invalid
+            alert("Session security error. Please refresh the page.");
+            return { status: 'error', message: 'CSRF token invalid' };
+        }
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const text = await response.text();
+        try {
+            return JSON.parse(text);
+        } catch (e) {
+            console.error("Failed to parse JSON:", e);
+            throw new Error("Invalid JSON response from server");
+        }
+    } catch (error) {
+        console.error("Fetch error:", error);
+        return { status: 'error', message: error.message };
+    }
+}
+
+// ---------------------------
+// MEMBERS TAB
+// ---------------------------
+const membersListEl = document.getElementById("membersList");
+const memberSearchEl = document.getElementById("memberSearch");
+
+function loadMembers(search = '') {
+    if (!checkAuth()) return;
+    
+    const userId = getUserId();
+    const safeSearch = Security.validateText(search, 100);
+    
+    safeFetch(`../backend/get_members.php?exclude_id=${userId}&search=${encodeURIComponent(safeSearch)}`)
+        .then(data => {
+            if (data.status === 'success') {
+                displayMembers(data.members);
+            } else {
+                membersListEl.innerHTML = `<p style="color:red;padding:20px;text-align:center">${Security.escapeHtml(data.message || 'No members found')}</p>`;
+            }
+        })
+        .catch(err => {
+            console.error("Fetch members failed:", err);
+            membersListEl.innerHTML = `<p style="color:red;padding:20px;text-align:center">Error fetching members</p>`;
+        });
+}
+
+function displayMembers(members) {
+    if (!membersListEl) return;
+    
+    membersListEl.innerHTML = '';
+
+    if (!members || members.length === 0) {
+        membersListEl.innerHTML = `
+            <div style="padding:20px;text-align:center;color:#aaa">
+                No active members right now
+            </div>
+        `;
+        return;
+    }
+
+    members.forEach(m => {
+        const row = document.createElement('div');
+        row.className = 'member-row';
+
+        const statusClass = m.online ? 'status-online' : 'status-offline';
+        const statusText = m.online ? 'Online' : 'Offline';
+        const safeName = Security.escapeHtml(m.full_name);
+        const safeRole = Security.escapeHtml(m.role);
+
+        row.innerHTML = `
+            <div class="member-name">
+                <span class="status-dot ${statusClass}"></span>
+                <b>${safeName}</b>
+            </div>
+            <div>${safeRole}</div>
+            <div>
+                <button class="message-btn">Message</button>
+            </div>
+            <div>${statusText}</div>
+        `;
+
+        const messageBtn = row.querySelector('.message-btn');
+        if (messageBtn) {
+            messageBtn.onclick = (e) => {
+                e.stopPropagation();
+                switchTab('messages', document.querySelector(`.sidebar-nav a[onclick*='messages']`));
+                
+                setTimeout(() => {
+                    const userDiv = document.querySelector(`.dm-user-item[data-user-id="${m.id}"]`);
+                    if (userDiv) {
+                        selectDMUser(m.id, m.full_name, m.role, m.online, userDiv);
+                    } else {
+                        setTimeout(() => {
+                            const userDiv = document.querySelector(`.dm-user-item[data-user-id="${m.id}"]`);
+                            if (userDiv) {
+                                selectDMUser(m.id, m.full_name, m.role, m.online, userDiv);
+                            } else {
+                                alert(`${Security.escapeHtml(m.full_name)} is not available for messaging.`);
+                            }
+                        }, 1000);
+                    }
+                }, 100);
+            };
+        }
+
+        membersListEl.appendChild(row);
+    });
+}
+
+function refreshActiveMembers() {
+    if (!memberSearchEl || !memberSearchEl.value.trim()) {
+        loadMembers();
+    }
+}
+
+// Refresh every 30 seconds
+setInterval(refreshActiveMembers, 30000);
+
+let searchTimeout = null;
+if (memberSearchEl) {
+    memberSearchEl.addEventListener("input", () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            const query = memberSearchEl.value.trim();
+            loadMembers(query);
+        }, 300);
+    });
+}
+
+// ---------------------------
+// DIRECT MESSAGES (1-on-1 Private Messages)
+// ---------------------------
+let currentDMUser = null;
+let dmUsers = [];
+let dmSearchTimeout = null;
+
+function getInitials(name) {
+    const safeName = Security.validateText(name, 50);
+    return safeName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+}
+
+function formatTimeAgo(timestamp) {
+    if (!timestamp) return '';
+    
+    try {
+        const date = new Date(timestamp);
+        if (isNaN(date.getTime())) return '';
+        
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+        
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins}m ago`;
+        if (diffHours < 24) return `${diffHours}h ago`;
+        if (diffDays < 7) return `${diffDays}d ago`;
+        return date.toLocaleDateString();
+    } catch (e) {
+        return '';
+    }
+}
+
+async function loadDMUsers() {
+    if (!checkAuth()) return;
+    
+    try {
+        const userId = getUserId();
+        const data = await safeFetch(`../backend/get_dm_users.php?exclude_id=${userId}`);
+        
+        if (data.status === 'success') {
+            dmUsers = data.users || [];
+            displayDMUsers(dmUsers);
+            updateDMUsersCount(dmUsers.length);
+        } else {
+            const dmUsersList = document.getElementById('dmUsersList');
+            if (dmUsersList) {
+                dmUsersList.innerHTML = 
+                    `<div class="dm-empty-state">
+                        <i class='bx bx-error-circle'></i>
+                        <h4>No Contacts Available</h4>
+                        <p>${Security.escapeHtml(data.message || 'Unable to load users')}</p>
+                    </div>`;
+            }
+            updateDMUsersCount(0);
+        }
+    } catch (error) {
+        console.error('Error loading DM users:', error);
+        const dmUsersList = document.getElementById('dmUsersList');
+        if (dmUsersList) {
+            dmUsersList.innerHTML = 
+                `<div class="dm-empty-state">
+                    <i class='bx bx-wifi-off'></i>
+                    <h4>Connection Error</h4>
+                    <p>Unable to load users. Please check your connection.</p>
+                </div>`;
+        }
+        updateDMUsersCount(0);
+    }
+}
+
+function updateDMUsersCount(count) {
+    const dmUsersCount = document.getElementById('dmUsersCount');
+    if (dmUsersCount) {
+        const safeCount = Math.max(0, parseInt(count) || 0);
+        const countText = safeCount === 1 ? '1 contact' : `${safeCount} contacts`;
+        dmUsersCount.textContent = countText;
+    }
+}
+
+function displayDMUsers(users) {
+    const dmUsersList = document.getElementById('dmUsersList');
+    if (!dmUsersList) return;
+    
+    if (!users || users.length === 0) {
+        dmUsersList.innerHTML = `
+            <div class="dm-empty-state">
+                <i class='bx bx-user-x'></i>
+                <h4>No Contacts</h4>
+                <p>There are no other users to message yet.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    dmUsersList.innerHTML = '';
+    
+    users.forEach(u => {
+        if (!u || !u.id) return;
+        
+        const isOnline = u.last_seen ? (new Date(u.last_seen) > new Date(Date.now() - 5 * 60000)) : false;
+        const initials = getInitials(u.full_name || '');
+        const safeName = Security.escapeHtml(u.full_name || '');
+        const safeRole = Security.escapeHtml(u.role || '');
+        const safeTime = formatTimeAgo(u.last_seen);
+        const userId = Security.validateUserId(u.id);
+        
+        const userItem = document.createElement('div');
+        userItem.className = 'dm-user-item';
+        userItem.dataset.userId = userId;
+        
+        userItem.innerHTML = `
+            <div class="dm-user-avatar" style="background: hsl(${userId * 137.508 % 360}, 70%, 60%)">
+                ${initials}
+            </div>
+            <div class="dm-user-info">
+                <div class="dm-user-name-row">
+                    <div class="dm-user-name">${safeName}</div>
+                    <div class="dm-user-time">${safeTime}</div>
+                </div>
+                <div class="dm-user-details">
+                    <div class="dm-user-role">${safeRole}</div>
+                    <div class="dm-user-status">
+                        <span class="dm-status-dot ${isOnline ? 'online' : 'offline'}"></span>
+                        <span>${isOnline ? 'Online' : 'Offline'}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        userItem.onclick = () => selectDMUser(userId, safeName, safeRole, isOnline, userItem);
+        dmUsersList.appendChild(userItem);
+    });
+}
+
+// Add search functionality
+const dmSearchInput = document.getElementById('dmSearchInput');
+if (dmSearchInput) {
+    dmSearchInput.addEventListener('input', function(e) {
+        clearTimeout(dmSearchTimeout);
+        const searchTerm = Security.validateText(e.target.value.toLowerCase().trim(), 50);
+        
+        dmSearchTimeout = setTimeout(() => {
+            if (!searchTerm) {
+                displayDMUsers(dmUsers);
+                return;
+            }
+            
+            const filteredUsers = dmUsers.filter(u => 
+                u && (
+                    (u.full_name && u.full_name.toLowerCase().includes(searchTerm)) || 
+                    (u.role && u.role.toLowerCase().includes(searchTerm))
+                )
+            );
+            
+            displayDMUsers(filteredUsers);
+        }, 300);
+    });
+}
+
+async function selectDMUser(userId, userName, userRole, isOnline, element) {
+    if (!checkAuth()) return;
+    
+    const safeUserId = Security.validateUserId(userId);
+    const safeName = Security.escapeHtml(userName);
+    const safeRole = Security.escapeHtml(userRole);
+    
+    if (!safeUserId) {
+        alert("Invalid user selected.");
+        return;
+    }
+    
+    currentDMUser = { 
+        id: safeUserId, 
+        name: safeName, 
+        role: safeRole, 
+        online: !!isOnline 
+    };
+    
+    // Highlight selected user
+    document.querySelectorAll('.dm-user-item').forEach(item => item.classList.remove('active'));
+    if (element) element.classList.add('active');
+    
+    // Update chat header
+    const dmChattingWith = document.getElementById('dmChattingWith');
+    const dmChatAvatar = document.getElementById('dmChatAvatar');
+    if (dmChattingWith) dmChattingWith.textContent = safeName;
+    if (dmChatAvatar) {
+        dmChatAvatar.textContent = getInitials(safeName);
+        dmChatAvatar.style.background = `hsl(${safeUserId * 137.508 % 360}, 70%, 60%)`;
+    }
+    
+    // Update status
+    const dmChatStatus = document.getElementById('dmChatStatus');
+    if (dmChatStatus) {
+        const statusDot = dmChatStatus.querySelector('.dm-status-dot');
+        const statusText = dmChatStatus.querySelector('span:last-child');
+        if (statusDot) statusDot.className = `dm-status-dot ${isOnline ? 'online' : 'offline'}`;
+        if (statusText) statusText.textContent = isOnline ? 'Online' : 'Offline';
+    }
+    
+    // Show chat window and update layout
+    const dmWindow = document.getElementById('dmWindow');
+    const dmChatLayout = document.getElementById('dmChatLayout');
+    
+    if (dmWindow) {
+        dmWindow.style.display = 'flex';
+        dmWindow.classList.add('active');
+    }
+    
+    if (dmChatLayout) {
+        dmChatLayout.classList.remove('dm-closed');
+        dmChatLayout.classList.add('dm-open');
+    }
+    
+    // Enable input and send button
+    const dmInput = document.getElementById('dmInput');
+    const dmSendBtn = document.getElementById('dmSendBtn');
+    if (dmInput) {
+        dmInput.disabled = false;
+        dmInput.placeholder = `Message ${safeName}...`;
+        dmInput.focus();
+    }
+    if (dmSendBtn) dmSendBtn.disabled = false;
+    
+    // Load messages with this user
+    await loadDMMessages(safeUserId);
+}
+
+async function loadDMMessages(userId) {
+    if (!checkAuth()) return;
+    
+    const currentUserId = getUserId();
+    const targetUserId = Security.validateUserId(userId);
+    
+    if (!currentUserId || !targetUserId) {
+        console.error('Invalid user IDs');
+        return;
+    }
+    
+    try {
+        const data = await safeFetch(`../backend/get_dm_messages.php?user1=${currentUserId}&user2=${targetUserId}`);
+        
+        const dmMessages = document.getElementById('dmMessages');
+        if (!dmMessages) return;
+        
+        if (data.status === 'success') {
+            dmMessages.innerHTML = '';
+            
+            if (!data.messages || data.messages.length === 0) {
+                dmMessages.innerHTML = `
+                    <div class="dm-empty-state">
+                        <i class='bx bx-conversation'></i>
+                        <h4>No Messages Yet</h4>
+                        <p>Say hello to start a conversation!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let lastSenderId = null;
+            
+            data.messages.forEach(msg => {
+                if (!msg || !msg.id) return;
+                
+                const isSender = msg.sender_id == currentUserId;
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `dm-message ${isSender ? 'sent' : 'received'}`;
+                messageDiv.dataset.messageId = Security.validateUserId(msg.id);
+                
+                const time = msg.created_at ? new Date(msg.created_at).toLocaleTimeString([], { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                }) : '';
+                
+                // Show sender name only if different from previous message
+                const showSender = lastSenderId !== msg.sender_id && !isSender;
+                lastSenderId = msg.sender_id;
+                
+                // Create message content
+                let messageHTML = '';
+                
+                if (showSender) {
+                    const senderName = isSender ? 'You' : Security.escapeHtml(msg.sender_name || '');
+                    const senderClass = isSender ? 'you-name' : '';
+                    messageHTML += `<div class="dm-message-sender ${senderClass}">${senderName}</div>`;
+                }
+                
+                const safeMessage = Security.escapeHtml(msg.message || '');
+                messageHTML += `
+                    <div class="dm-message-content">${safeMessage}</div>
+                    <div class="dm-message-time">${time}</div>
+                `;
+                
+                // Add delete button for messages sent by current user
+                if (isSender) {
+                    const safeMsgId = Security.validateUserId(msg.id);
+                    messageHTML += `
+                        <button class="dm-delete-btn" onclick="deleteDMMessage(${safeMsgId})" title="Delete message">
+                            <i class='bx bx-trash'></i>
+                        </button>
+                    `;
+                }
+                
+                messageDiv.innerHTML = messageHTML;
+                dmMessages.appendChild(messageDiv);
+            });
+            
+            // Scroll to bottom
+            dmMessages.scrollTop = dmMessages.scrollHeight;
+        } else {
+            dmMessages.innerHTML = `
+                <div class="dm-empty-state">
+                    <i class='bx bx-error'></i>
+                    <h4>Error Loading Messages</h4>
+                    <p>${Security.escapeHtml(data.message || 'Unable to load messages')}</p>
+                </div>
+            `;
+        }
+    } catch (error) {
+        console.error('Error loading DM messages:', error);
+        const dmMessages = document.getElementById('dmMessages');
+        if (dmMessages) {
+            dmMessages.innerHTML = 
+                `<div class="dm-empty-state">
+                    <i class='bx bx-wifi-off'></i>
+                    <h4>Connection Error</h4>
+                    <p>Unable to load messages. Please check your connection.</p>
+                </div>`;
+        }
+    }
+}
+
+async function deleteDMMessage(messageId) {
+    if (!checkAuth()) return;
+    
+    if (!confirm("Are you sure you want to delete this message?")) return;
+    
+    const safeMessageId = Security.validateUserId(messageId);
+    const currentUserId = getUserId();
+    
+    if (!safeMessageId || !currentUserId) {
+        alert("Invalid message or user.");
+        return;
+    }
+    
+    if (!currentDMUser) {
+        alert("No conversation selected.");
+        return;
+    }
+    
+    try {
+        const data = await safeFetch('../backend/delete_dm_message.php', {
+            method: 'POST',
+            body: JSON.stringify({
+                message_id: safeMessageId,
+                user_id: currentUserId,
+                csrf_token: csrfToken
+            })
+        });
+        
+        if (data.status === 'success') {
+            // Remove the message from UI
+            const messageElement = document.querySelector(`.dm-message[data-message-id="${safeMessageId}"]`);
+            if (messageElement) {
+                messageElement.remove();
+            }
+            
+            // If no more messages, show empty state
+            const dmMessages = document.getElementById('dmMessages');
+            if (dmMessages && dmMessages.children.length === 0) {
+                dmMessages.innerHTML = `
+                    <div class="dm-empty-state">
+                        <i class='bx bx-conversation'></i>
+                        <h4>No Messages Yet</h4>
+                        <p>Say hello to start a conversation!</p>
+                    </div>
+                `;
+            }
+        } else {
+            alert(Security.escapeHtml(data.message || "Failed to delete message"));
+        }
+    } catch (error) {
+        console.error("Error deleting DM message:", error);
+        alert("Error deleting message. Please try again.");
+    }
+}
+
+async function sendDM() {
+    if (!checkAuth()) return;
+    
+    const input = document.getElementById('dmInput');
+    const message = input?.value.trim();
+    
+    if (!message || !currentDMUser) {
+        alert('Please select a user to message');
+        return;
+    }
+    
+    const currentUserId = getUserId();
+    const safeMessage = Security.validateText(message, 2000);
+    
+    if (!safeMessage || !currentUserId) {
+        alert('Invalid message or user.');
+        return;
+    }
+    
+    // Create a temporary message in UI
+    const dmMessages = document.getElementById('dmMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'dm-message sent';
+    messageDiv.innerHTML = `
+        <div class="dm-message-content">${Security.escapeHtml(safeMessage)}</div>
+        <div class="dm-message-time">Sending...</div>
+    `;
+    
+    // Remove empty state if present
+    if (dmMessages && dmMessages.querySelector('.dm-empty-state')) {
+        dmMessages.innerHTML = '';
+    }
+    
+    if (dmMessages) {
+        dmMessages.appendChild(messageDiv);
+        dmMessages.scrollTop = dmMessages.scrollHeight;
+    }
+    
+    if (input) input.value = '';
+    
+    try {
+        const data = await safeFetch('../backend/send_dm.php', {
+            method: 'POST',
+            body: JSON.stringify({
+                sender_id: currentUserId,
+                receiver_id: currentDMUser.id,
+                message: safeMessage,
+                csrf_token: csrfToken
+            })
+        });
+        
+        if (data.status === 'success') {
+            // Update the temporary message with actual time
+            const time = new Date().toLocaleTimeString([], { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            messageDiv.querySelector('.dm-message-time').textContent = time;
+            
+            // Reload messages to get the actual message from server
+            await loadDMMessages(currentDMUser.id);
+        } else {
+            // Show error
+            messageDiv.querySelector('.dm-message-time').textContent = 'Failed';
+            messageDiv.style.opacity = '0.7';
+            alert(Security.escapeHtml(data.message || 'Failed to send message'));
+        }
+    } catch (error) {
+        console.error('Error sending DM:', error);
+        messageDiv.querySelector('.dm-message-time').textContent = 'Failed';
+        messageDiv.style.opacity = '0.7';
+        alert('Error sending message. Please try again.');
+    }
+}
+
+// Enable sending DM with Enter key
+const dmInput = document.getElementById('dmInput');
+if (dmInput) {
+    dmInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendDM();
+        }
+    });
+}
+
+// Function to close DM chat
+function closeDMChat() {
+    const dmWindow = document.getElementById('dmWindow');
+    const dmChatLayout = document.getElementById('dmChatLayout');
+    
+    if (dmWindow) {
+        dmWindow.style.display = 'none';
+        dmWindow.classList.remove('active');
+    }
+    
+    if (dmChatLayout) {
+        dmChatLayout.classList.remove('dm-open');
+        dmChatLayout.classList.add('dm-closed');
+    }
+    
+    // Clear current DM user
+    currentDMUser = null;
+    
+    // Remove active class from all user items
+    document.querySelectorAll('.dm-user-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    // Disable input and send button
+    const dmInput = document.getElementById('dmInput');
+    const dmSendBtn = document.getElementById('dmSendBtn');
+    if (dmInput) {
+        dmInput.disabled = true;
+        dmInput.value = '';
+        dmInput.placeholder = "Select a user to message...";
+    }
+    if (dmSendBtn) dmSendBtn.disabled = true;
+    
+    // Reset chat header
+    const dmChattingWith = document.getElementById('dmChattingWith');
+    const dmChatAvatar = document.getElementById('dmChatAvatar');
+    if (dmChattingWith) dmChattingWith.textContent = 'Select a user';
+    if (dmChatAvatar) {
+        dmChatAvatar.textContent = 'U';
+        dmChatAvatar.style.background = 'var(--accent)';
+    }
+    
+    // Clear messages
+    const dmMessages = document.getElementById('dmMessages');
+    if (dmMessages) {
+        dmMessages.innerHTML = `
+            <div class="dm-empty-state">
+                <i class='bx bx-conversation'></i>
+                <h4>No Messages Yet</h4>
+                <p>Say hello to start a conversation!</p>
+            </div>
+        `;
+    }
+}
+
+// ---------------------------
+// CHANNELS & CHAT
+// ---------------------------
+
+async function loadChannels() {
+    if (!checkAuth()) return;
+    
+    try {
+        const userId = getUserId();
+        const data = await safeFetch(`../backend/get_channels.php?user_id=${userId}&user_role=teacher`);
+        const container = document.getElementById("chatChannels");
+        const noChannels = document.getElementById("noChannels");
+        
+        if (!container) return;
+        
+        container.innerHTML = '';
+        
+        // Add create channel button
+        const createBtn = document.createElement('button');
+        createBtn.className = 'message-btn create-channel-btn';
+        createBtn.innerHTML = '<i class="bx bx-plus"></i> Create Channel';
+        createBtn.onclick = openCreateChannel;
+        container.appendChild(createBtn);
+
+        if (data.status === 'success' && data.channels && data.channels.length > 0) {
+            // Hide no channels message
+            if (noChannels) noChannels.style.display = 'none';
+            
+            data.channels.forEach(c => {
+                if (!c || !c.id) return;
+                
+                const div = document.createElement('div');
+                div.classList.add("channel-item");
+                div.dataset.channelId = Security.validateUserId(c.id);
+                div.dataset.channelName = Security.escapeHtml(c.name || '');
+                div.dataset.createdBy = Security.validateUserId(c.created_by);
+                div.innerHTML = `<span><i class='bx bx-hash'></i> ${Security.escapeHtml(c.name || '')}</span>`;
+
+                // Only creator can delete and manage members
+                if (userId && Number(c.created_by) === Number(userId)) {
+                    const actionsDiv = document.createElement('div');
+                    actionsDiv.className = 'channel-actions';
+                    
+                    // Add manage members button
+                    const manageBtn = document.createElement('button');
+                    manageBtn.className = 'channel-action-btn';
+                    manageBtn.innerHTML = '<i class="bx bx-group"></i>';
+                    manageBtn.title = 'Manage Channel Members';
+                    manageBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        openAddMembersModal(c.id, c.name);
+                    };
+                    actionsDiv.appendChild(manageBtn);
+
+                    // Add delete button
+                    const delBtn = document.createElement('button');
+                    delBtn.className = 'channel-action-btn';
+                    delBtn.innerHTML = '<i class="bx bx-trash"></i>';
+                    delBtn.title = 'Delete Channel';
+                    delBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        deleteChannel(c.id);
+                    };
+                    actionsDiv.appendChild(delBtn);
+                    
+                    div.appendChild(actionsDiv);
+                }
+
+                div.onclick = () => openChat(c.id, c.name, div);
+                container.appendChild(div);
+            });
+        } else {
+            // Show no channels message
+            if (noChannels) noChannels.style.display = 'block';
+        }
+    } catch (err) {
+        console.error("Failed to load channels:", err);
+        const container = document.getElementById("chatChannels");
+        const noChannels = document.getElementById("noChannels");
+        if (container) container.innerHTML = '';
+        if (noChannels) {
+            noChannels.style.display = 'block';
+            noChannels.innerHTML = '<i class="bx bx-error"></i><p>Error loading channels. Please try again.</p>';
+        }
+    }
+}
+
+async function loadMessages(channelId) {
+    if (!checkAuth()) return;
+    
+    const safeChannelId = Security.validateUserId(channelId);
+    if (!safeChannelId) {
+        console.error("Invalid channel ID");
+        return;
+    }
+    
+    try {
+        const data = await safeFetch(`../backend/get_messages.php?channel_id=${safeChannelId}`);
+        
+        const chatMessages = document.getElementById("chatMessages");
+        if (!chatMessages) return;
+        
+        chatMessages.innerHTML = '';
+
+        if (data.status === 'success') {
+            if (!data.messages || data.messages.length === 0) {
+                chatMessages.innerHTML = `
+                    <div style="color:#aaa;padding:20px;text-align:center">
+                        No messages yet. Start the conversation!
+                    </div>
+                `;
+            } else {
+                const userId = getUserId();
+                
+                data.messages.forEach(msg => {
+                    if (!msg || !msg.id) return;
+                    
+                    const div = document.createElement('div');
+                    div.className = 'message';
+                    div.id = `msg-${Security.validateUserId(msg.id)}`;
+                    
+                    // Create message content container
+                    const messageContent = document.createElement('div');
+                    messageContent.style.display = 'flex';
+                    messageContent.style.justifyContent = 'space-between';
+                    messageContent.style.alignItems = 'flex-start';
+                    messageContent.style.width = '100%';
+                    messageContent.style.padding = '5px 0';
+                    
+                    // Message text - Use "You" for current user's messages
+                    const textSpan = document.createElement('span');
+                    const isCurrentUser = userId && Number(msg.sender_id) === Number(userId);
+                    const senderName = isCurrentUser ? 'You' : Security.escapeHtml(msg.full_name || '');
+                    
+                    // Add you-name class if it's the current user
+                    const senderClass = isCurrentUser ? 'you-name' : '';
+                    const safeMessage = Security.escapeHtml(msg.message || '');
+                    
+                    textSpan.innerHTML = `<b class="${senderClass}">${senderName}:</b> ${safeMessage}`;
+                    
+                    // Add timestamp if available
+                    if (msg.created_at) {
+                        const timeSpan = document.createElement('span');
+                        timeSpan.textContent = formatTime(msg.created_at);
+                        timeSpan.style.fontSize = '0.8rem';
+                        timeSpan.style.color = '#888';
+                        timeSpan.style.marginLeft = '10px';
+                        textSpan.appendChild(timeSpan);
+                    }
+                    
+                    messageContent.appendChild(textSpan);
+                    
+                    // Check if user can delete this message
+                    const canDelete = userId && Number(msg.sender_id) === Number(userId);
+                    
+                    if (canDelete) {
+                        const delBtn = document.createElement('button');
+                        delBtn.innerHTML = '<i class="bx bx-trash"></i>';
+                        delBtn.style.background = 'transparent';
+                        delBtn.style.border = 'none';
+                        delBtn.style.color = '#ff6b6b';
+                        delBtn.style.cursor = 'pointer';
+                        delBtn.style.padding = '2px 8px';
+                        delBtn.style.borderRadius = '4px';
+                        delBtn.style.fontSize = '14px';
+                        delBtn.title = 'Delete message';
+                        delBtn.onclick = (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            deleteMessage(msg.id, safeChannelId);
+                        };
+                        
+                        messageContent.appendChild(delBtn);
+                    }
+                    
+                    div.appendChild(messageContent);
+                    chatMessages.appendChild(div);
+                });
+            }
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        } else {
+            chatMessages.innerHTML = `
+                <div style="color:#ff6b6b;padding:20px;text-align:center">
+                    ${Security.escapeHtml(data.message || "Error loading messages")}
+                </div>
+            `;
+        }
+        
+    } catch(err) {
+        console.error("Failed to load messages:", err);
+        const chatMessages = document.getElementById("chatMessages");
+        if (chatMessages) {
+            chatMessages.innerHTML = 
+                `<div style="color:#ff6b6b;padding:20px;text-align:center">
+                    Error loading messages
+                </div>`;
+        }
+    }
+}
+
+function formatTime(timestamp) {
+    try {
+        const date = new Date(timestamp);
+        if (isNaN(date.getTime())) return '';
+        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+        return '';
+    }
+}
+
+async function deleteMessage(messageId, channelId) {
+    if (!confirm("Are you sure you want to delete this message?")) return;
+    
+    if (!checkAuth()) return;
+    
+    const safeMessageId = Security.validateUserId(messageId);
+    const safeChannelId = Security.validateUserId(channelId);
+    const userId = getUserId();
+    
+    if (!safeMessageId || !safeChannelId || !userId) {
+        alert("Invalid message, channel, or user.");
+        return;
+    }
+    
+    try {
+        const data = await safeFetch('../backend/delete_message.php', {
+            method: 'POST',
+            body: JSON.stringify({
+                message_id: safeMessageId,
+                user_id: userId,
+                csrf_token: csrfToken
+            })
+        });
+        
+        if (data.status === 'success') {
+            // Remove the message from UI
+            const messageElement = document.getElementById(`msg-${safeMessageId}`);
+            if (messageElement) {
+                messageElement.remove();
+            }
+            
+            // If no more messages, show empty state
+            const chatMessages = document.getElementById("chatMessages");
+            if (chatMessages && chatMessages.children.length === 0) {
+                chatMessages.innerHTML = `
+                    <div style="color:#aaa;padding:20px;text-align:center">
+                        No messages yet. Start the conversation!
+                    </div>
+                `;
+            }
+        } else {
+            alert(Security.escapeHtml(data.message || "Failed to delete message"));
+        }
+    } catch(err) {
+        console.error("Error deleting message:", err);
+        alert("Error deleting message");
+    }
+}
+
+async function sendChat() {
+    if (!checkAuth()) return;
+    
+    const input = document.getElementById("chatInput");
+    const message = input?.value.trim();
+    
+    if (!message || !currentChannel) {
+        alert("Please select a channel and enter a message.");
+        return;
+    }
+    
+    const userId = getUserId();
+    const safeMessage = Security.validateText(message, 2000);
+    
+    if (!safeMessage || !userId) {
+        alert("Invalid message or user.");
+        return;
+    }
+    
+    try {
+        const data = await safeFetch('../backend/send_message.php', {
+            method: 'POST',
+            body: JSON.stringify({
+                channel_id: currentChannel.id,
+                sender_id: userId,
+                message: safeMessage,
+                sender_role: 'teacher',
+                csrf_token: csrfToken
+            })
+        });
+        
+        if (data.status === 'success') {
+            if (input) input.value = '';
+            await loadMessages(currentChannel.id);
+        } else {
+            alert(Security.escapeHtml(data.message || "Failed to send message"));
+        }
+    } catch(err) {
+        console.error("Failed to send message:", err);
+        alert("Error sending message");
+    }
+}
+
+async function deleteChannel(channelId) {
+    if (!confirm("Are you sure you want to delete this channel? All messages will be lost.")) return;
+    
+    if (!checkAuth()) return;
+    
+    const safeChannelId = Security.validateUserId(channelId);
+    const userId = getUserId();
+    
+    if (!safeChannelId || !userId) {
+        alert("Invalid channel or user.");
+        return;
+    }
+    
+    try {
+        const data = await safeFetch('../backend/delete_channel.php', {
+            method: 'POST',
+            body: JSON.stringify({
+                channel_id: safeChannelId,
+                user_id: userId,
+                csrf_token: csrfToken
+            })
+        });
+        
+        if (data.status === 'success') {
+            // If we're currently viewing this channel, close it
+            if (currentChannel && currentChannel.id === safeChannelId) {
+                closeChat();
+            }
+            
+            await loadChannels();
+            alert("Channel deleted successfully!");
+        } else {
+            alert(Security.escapeHtml(data.message || "Failed to delete channel"));
+        }
+    } catch (err) {
+        console.error("Error deleting channel:", err);
+        alert("Error deleting channel");
+    }
+}
+
+// ---------------------------
+// CREATE CHANNEL MODAL
+// ---------------------------
+function openCreateChannel() {
+    if (!checkAuth()) return;
+    
+    const createChannelModal = document.getElementById("createChannelModal");
+    const newChannelName = document.getElementById("newChannelName");
+    if (createChannelModal) createChannelModal.style.display = "flex";
+    if (newChannelName) {
+        newChannelName.value = "";
+        newChannelName.focus();
+    }
+}
+
+const cancelChannelBtn = document.getElementById("cancelChannelBtn");
+if (cancelChannelBtn) {
+    cancelChannelBtn.onclick = () => {
+        const createChannelModal = document.getElementById("createChannelModal");
+        if (createChannelModal) createChannelModal.style.display = "none";
+    };
+}
+
+const createChannelBtn = document.getElementById("createChannelBtn");
+if (createChannelBtn) {
+    createChannelBtn.onclick = async () => {
+        if (!checkAuth()) return;
+        
+        const newChannelName = document.getElementById("newChannelName");
+        const name = newChannelName?.value.trim();
+        
+        if (!name) {
+            alert("Please enter a channel name");
+            return;
+        }
+        
+        const safeName = Security.validateText(name, 100);
+        const userId = getUserId();
+        
+        if (!safeName || !userId) {
+            alert("Invalid channel name or user.");
+            return;
+        }
+        
+        try {
+            const data = await safeFetch('../backend/create_channel.php', {
+                method: 'POST',
+                body: JSON.stringify({ 
+                    name: safeName, 
+                    created_by: userId,
+                    csrf_token: csrfToken
+                })
+            });
+            
+            if (data.status === 'success') {
+                await loadChannels();
+                const createChannelModal = document.getElementById("createChannelModal");
+                if (createChannelModal) createChannelModal.style.display = "none";
+                alert("Channel created successfully!");
+            } else {
+                alert(Security.escapeHtml(data.message || "Failed to create channel"));
+            }
+        } catch(err) {
+            console.error(err);
+            alert("Error creating channel");
+        }
+    };
+}
+
+const newChannelNameInput = document.getElementById("newChannelName");
+if (newChannelNameInput) {
+    newChannelNameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            const createChannelBtn = document.getElementById("createChannelBtn");
+            if (createChannelBtn) createChannelBtn.click();
+        }
+    });
+}
+
+// ---------------------------
+// ADD MEMBERS TO CHANNEL FUNCTIONALITY
+// ---------------------------
+let currentChannelMembers = [];
+let availableMembersForChannel = [];
+let currentChannelForMembers = null;
+
+function openAddMembersModal(channelId = null, channelName = null) {
+    if (!checkAuth()) return;
+    
+    if (!channelId && currentChannel) {
+        channelId = currentChannel.id;
+        channelName = currentChannel.name;
+    }
+    
+    const safeChannelId = Security.validateUserId(channelId);
+    const safeChannelName = Security.escapeHtml(channelName || '');
+    
+    if (!safeChannelId) {
+        alert("Please select a channel first.");
+        return;
+    }
+    
+    const modal = document.getElementById("addMembersModal");
+    const title = document.getElementById("addMembersTitle");
+    
+    if (modal && title) {
+        title.textContent = `Add Members to #${safeChannelName}`;
+        modal.style.display = "flex";
+        currentChannelForMembers = { id: safeChannelId, name: safeChannelName };
+        
+        // Clear previous data
+        const currentMembersList = document.getElementById("currentMembersList");
+        const addMembersList = document.getElementById("addMembersList");
+        if (currentMembersList) currentMembersList.innerHTML = '';
+        if (addMembersList) addMembersList.innerHTML = '';
+        
+        // Clear search
+        const addMemberSearch = document.getElementById("addMemberSearch");
+        if (addMemberSearch) addMemberSearch.value = '';
+        
+        // Load members
+        loadChannelMembers(safeChannelId);
+    }
+}
+
+async function loadChannelMembers(channelId) {
+    if (!checkAuth()) return;
+    
+    const safeChannelId = Security.validateUserId(channelId);
+    const userId = getUserId();
+    
+    if (!safeChannelId || !userId) {
+        alert("Invalid channel or user.");
+        return;
+    }
+    
+    try {
+        // Load current channel members
+        const dataCurrent = await safeFetch(`../backend/get_channel_members.php?channel_id=${safeChannelId}`);
+        
+        if (dataCurrent.status === 'success') {
+            currentChannelMembers = dataCurrent.members || [];
+            displayCurrentMembers();
+        } else {
+            throw new Error(dataCurrent.message || "Failed to load current members");
+        }
+        
+        // Load available members (excluding current members)
+        const dataAvailable = await safeFetch(`../backend/get_available_members.php?channel_id=${safeChannelId}&exclude_id=${userId}`);
+        
+        if (dataAvailable.status === 'success') {
+            availableMembersForChannel = dataAvailable.members || [];
+            displayAvailableMembers();
+        } else {
+            throw new Error(dataAvailable.message || "Failed to load available members");
+        }
+    } catch (error) {
+        console.error("Error loading channel members:", error);
+        alert(`Error loading members. Please try again.`);
+    }
+}
+
+function displayCurrentMembers() {
+    const currentMembersList = document.getElementById("currentMembersList");
+    if (!currentMembersList) return;
+    
+    if (!currentChannelMembers || currentChannelMembers.length === 0) {
+        currentMembersList.innerHTML = `
+            <div style="color:#aaa;padding:20px;text-align:center">
+                No members in this channel yet. Add some below!
+            </div>
+        `;
+        return;
+    }
+    
+    currentMembersList.innerHTML = `
+        <div style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px;">
+            Current Members (${currentChannelMembers.length})
+        </div>
+    `;
+    
+    const userId = getUserId();
+    
+    currentChannelMembers.forEach(member => {
+        if (!member || !member.id) return;
+        
+        const memberItem = document.createElement('div');
+        memberItem.className = 'current-member-item';
+        
+        const statusClass = member.online ? 'status-online' : 'status-offline';
+        const safeName = Security.escapeHtml(member.full_name || '');
+        const safeRole = Security.escapeHtml(member.role || '');
+        const memberId = Security.validateUserId(member.id);
+        
+        memberItem.innerHTML = `
+            <div class="current-member-info">
+                <span class="status-dot ${statusClass}"></span>
+                <b>${safeName}</b>
+                <span style="color:var(--text-muted);font-size:0.85rem;margin-left:10px;">
+                    ${safeRole}
+                </span>
+            </div>
+            ${memberId !== userId ? 
+                `<button class="remove-member-btn" onclick="removeMemberFromChannel(${memberId})">
+                    <i class='bx bx-user-minus'></i> Remove
+                </button>` : 
+                `<span style="color:var(--accent);font-size:0.85rem;">(Creator)</span>`
+            }
+        `;
+        
+        currentMembersList.appendChild(memberItem);
+    });
+}
+
+function displayAvailableMembers(search = '') {
+    const addMembersList = document.getElementById("addMembersList");
+    if (!addMembersList) return;
+    
+    let filteredMembers = availableMembersForChannel;
+    
+    if (search.trim()) {
+        const searchTerm = Security.validateText(search.toLowerCase().trim(), 50);
+        filteredMembers = availableMembersForChannel.filter(member => 
+            member && (
+                (member.full_name && member.full_name.toLowerCase().includes(searchTerm)) || 
+                (member.role && member.role.toLowerCase().includes(searchTerm))
+            )
+        );
+    }
+    
+    if (!filteredMembers || filteredMembers.length === 0) {
+        addMembersList.innerHTML = `
+            <div style="color:#aaa;padding:20px;text-align:center">
+                ${search.trim() ? 'No members found.' : 'No available members to add.'}
+            </div>
+        `;
+        return;
+    }
+    
+    addMembersList.innerHTML = '';
+    
+    filteredMembers.forEach(member => {
+        if (!member || !member.id) return;
+        
+        const memberItem = document.createElement('div');
+        memberItem.className = 'member-item-modal';
+        
+        const statusClass = member.online ? 'status-online' : 'status-offline';
+        const safeName = Security.escapeHtml(member.full_name || '');
+        const safeRole = Security.escapeHtml(member.role || '');
+        const memberId = Security.validateUserId(member.id);
+        
+        memberItem.innerHTML = `
+            <div class="member-info-modal">
+                <span class="status-dot ${statusClass}"></span>
+                <div>
+                    <b>${safeName}</b>
+                    <div style="color:var(--text-muted);font-size:0.85rem;">${safeRole}</div>
+                </div>
+            </div>
+            <div class="member-actions-modal">
+                <button class="add-member-btn" onclick="addMemberToChannel(${memberId})">
+                    <i class='bx bx-user-plus'></i> Add
+                </button>
+            </div>
+        `;
+        
+        addMembersList.appendChild(memberItem);
+    });
+}
+
+async function addMemberToChannel(memberId) {
+    if (!checkAuth()) return;
+    
+    if (!currentChannelForMembers) {
+        alert("Please select a channel first.");
+        return;
+    }
+    
+    const safeMemberId = Security.validateUserId(memberId);
+    const safeChannelId = Security.validateUserId(currentChannelForMembers.id);
+    const userId = getUserId();
+    
+    if (!safeMemberId || !safeChannelId || !userId) {
+        alert("Invalid member, channel, or user.");
+        return;
+    }
+    
+    try {
+        const data = await safeFetch('../backend/add_member_to_channel.php', {
+            method: 'POST',
+            body: JSON.stringify({
+                channel_id: safeChannelId,
+                member_id: safeMemberId,
+                added_by: userId,
+                csrf_token: csrfToken
+            })
+        });
+        
+        if (data.status === 'success') {
+            // Refresh the members lists
+            await loadChannelMembers(safeChannelId);
+            alert("Member added successfully!");
+        } else {
+            alert(Security.escapeHtml(data.message || "Failed to add member."));
+        }
+    } catch (error) {
+        console.error("Error adding member to channel:", error);
+        alert(`Error adding member. Please try again.`);
+    }
+}
+
+async function removeMemberFromChannel(memberId) {
+    if (!checkAuth()) return;
+    
+    if (!currentChannelForMembers) {
+        alert("Please select a channel first.");
+        return;
+    }
+    
+    if (!confirm("Are you sure you want to remove this member from the channel?")) {
+        return;
+    }
+    
+    const safeMemberId = Security.validateUserId(memberId);
+    const safeChannelId = Security.validateUserId(currentChannelForMembers.id);
+    const userId = getUserId();
+    
+    if (!safeMemberId || !safeChannelId || !userId) {
+        alert("Invalid member, channel, or user.");
+        return;
+    }
+    
+    try {
+        const data = await safeFetch('../backend/remove_member_from_channel.php', {
+            method: 'POST',
+            body: JSON.stringify({
+                channel_id: safeChannelId,
+                member_id: safeMemberId,
+                removed_by: userId,
+                csrf_token: csrfToken
+            })
+        });
+        
+        if (data.status === 'success') {
+            // Refresh the members lists
+            await loadChannelMembers(safeChannelId);
+            alert("Member removed successfully!");
+        } else {
+            alert(Security.escapeHtml(data.message || "Failed to remove member."));
+        }
+    } catch (error) {
+        console.error("Error removing member from channel:", error);
+        alert(`Error removing member. Please try again.`);
+    }
+}
+
+// Add event listener for add member search
+const addMemberSearch = document.getElementById("addMemberSearch");
+if (addMemberSearch) {
+    let searchTimeout = null;
+    addMemberSearch.addEventListener("input", () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            const query = addMemberSearch.value.trim();
+            displayAvailableMembers(query);
+        }, 300);
+    });
+}
+
+// Close add members modal
+const closeAddMembersBtn = document.getElementById("closeAddMembersBtn");
+if (closeAddMembersBtn) {
+    closeAddMembersBtn.onclick = () => {
+        const addMembersModal = document.getElementById("addMembersModal");
+        if (addMembersModal) addMembersModal.style.display = "none";
+    };
+}
+
+// Close modal when clicking outside
+window.onclick = (event) => {
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+};
+
+// ---------------------------
+// INITIALIZATION
+// ---------------------------
+document.addEventListener('DOMContentLoaded', function() {
+    // Check authentication first
+    if (!getUser() || !getUser().id) {
+        alert("Please log in to access the dashboard.");
+        window.location.href = "../index.html";
+        return;
+    }
+    
+    // Initialize user greeting
+    initUserGreeting();
+    
+    // Restore the saved tab
+    restoreTab();
+    
+    // Generate CSRF token
+    csrfToken = generateCSRFToken();
+    
+    // Set up user presence updates if logged in
+    const userId = getUserId();
+    if (userId) {
+        // Initial update
+        fetch(`../backend/update_last_seen.php?user_id=${userId}`).catch(console.error);
+        
+        // Periodic updates every 30 seconds
+        setInterval(() => {
+            fetch(`../backend/update_last_seen.php?user_id=${userId}`).catch(console.error);
+        }, 30000);
+    }
+    
+    // Make sendChat accessible from Enter key
+    const chatInput = document.getElementById("chatInput");
+    if (chatInput) {
+        chatInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                sendChat();
+            }
+        });
+    }
+});
+
+function restoreTab() {
+    const savedTab = sessionStorage.getItem('current_tab');
+    const defaultTab = 'dashboard';
+    const safeTab = Security.validateText(savedTab || defaultTab);
+    
+    // Find the tab link element
+    const tabLinks = document.querySelectorAll('.sidebar-nav a, .sidebar-footer a');
+    let foundLink = null;
+    
+    tabLinks.forEach(link => {
+        if (link.onclick && link.onclick.toString().includes(`'${safeTab}'`)) {
+            foundLink = link;
+        }
+    });
+    
+    if (foundLink) {
+        switchTab(safeTab, foundLink);
+    } else {
+        // Fallback to default tab
+        const defaultLink = document.querySelector(`.sidebar-nav a[onclick*="'${defaultTab}'"]`);
+        if (defaultLink) {
+            switchTab(defaultTab, defaultLink);
+        }
+    }
+}
+
+// Initialize on page load
+window.onload = function() {
+    // Load initial data based on current tab
+    const currentTab = document.querySelector('.tab-content[style*="block"]')?.id?.replace('-tab', '');
+    
+    if (currentTab === 'members') {
+        loadMembers();
+    } else if (currentTab === 'chat') {
+        loadChannels();
+    } else if (currentTab === 'messages') {
+        loadDMUsers();
+    }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oniyon | School Communication Platform</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #080808;
+            --bg-darker: #050505;
+            --accent-red: #b11226;
+            --accent-red-dark: #7d0c1a;
+            --text-light: #ffffff;
+            --text-soft: #e0e0e0;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem !important;
+        }
+
+        .accent {
+            color: var(--accent-red);
+        }
+
+        .btn-accent {
+            background: var(--accent-red);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-red-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top, #141414 0%, #050505 65%);
+            padding-top: 80px;
+        }
+
+        .glass-card {
+            background: linear-gradient(
+                145deg,
+                rgba(177,18,38,0.35),
+                rgba(90,8,18,0.9)
+            );
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .icon-box i {
+            font-size: 1.8rem;
+            color: #fff;
+        }
+
+        .text-muted {
+            color: var(--text-soft) !important;
+        }
+
+        footer {
+            background: var(--bg-darker);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: auto;
+                padding: 100px 0 60px;
+            }
+            
+            .section-padding {
+                padding: 4rem 0;
+            }
+            
+            h1.display-4 {
+                font-size: 2.5rem !important;
+                line-height: 1.2;
+            }
+            
+            .glass-card {
+                padding: 1.5rem !important;
+                margin-top: 2rem;
+            }
+            
+            .btn-lg {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .d-flex.flex-wrap {
+                gap: 1rem !important;
+            }
+            
+            .navbar-collapse {
+                background: rgba(5, 5, 5, 0.95);
+                padding: 1rem;
+                border-radius: 8px;
+                margin-top: 1rem;
+            }
+            
+            .navbar-nav {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 0;
+            }
+            
+            /* Mobile: Force highlights card to be below intro text */
+            .hero .row {
+                flex-direction: column;
+            }
+            
+            .hero .col-lg-6:first-child {
+                order: 1;
+            }
+            
+            .hero .col-lg-6:last-child {
+                order: 2;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1.display-4 {
+                font-size: 2rem !important;
+            }
+            
+            .section-padding {
+                padding: 3rem 0;
+            }
+            
+            .glass-card {
+                padding: 1.25rem !important;
+            }
+            
+            .icon-box {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 1rem;
+            }
+            
+            .icon-box i {
+                font-size: 1.5rem;
+            }
+            
+            .btn-accent, .btn-outline-light {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+            
+            .d-flex.gap-3 {
+                flex-direction: column;
+            }
+            
+            /* Mobile: Center content */
+            .hero .text-center-mobile {
+                text-align: center;
+            }
+            
+            .hero .d-flex.flex-wrap {
+                justify-content: center;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero {
+                min-height: 80vh;
+            }
+            
+            h1.display-4 {
+                font-size: 3rem !important;
+            }
+            
+            .glass-card {
+                padding: 2rem !important;
+            }
+            
+            .section-padding {
+                padding: 5rem 0;
+            }
+        }
+
+        /* Tablet-specific adjustments */
+        @media (min-width: 577px) and (max-width: 768px) {
+            .hero .row {
+                text-align: center;
+            }
+            
+            .d-flex.flex-wrap {
+                justify-content: center;
+            }
+            
+            .glass-card {
+                margin: 2rem auto 0;
+                max-width: 90%;
+            }
+        }
+
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Improve touch targets for mobile */
+        .nav-link, .btn, .icon-box {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Prevent horizontal overflow */
+        .container, .container-fluid {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="#">
+            <i class='bx bxs-message-dots'></i> Oni<span class="accent">yon</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" 
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">Why Oniyon</a></li>
+            </ul>
+
+            <a href="login.html" class="btn btn-accent ms-lg-3 mt-2 mt-lg-0">Access Platform</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <!-- Intro Text Column - Will be first on mobile -->
+            <div class="col-lg-6">
+                <div class="text-center-mobile">
+                    <h1 class="display-4 fw-bold mb-4">
+                        A Social Network <br>
+                        <span class="accent">Built for Schools</span>
+                    </h1>
+                    <p class="fs-5 mb-4 text-muted">
+                        Oniyon is a secure communication platform that connects
+                        students and teachers through posts, discussions,
+                        announcements, and academic interaction — all in one place.
+                    </p>
+
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="register.html" class="btn btn-accent btn-lg">
+                            Join Your School
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg">
+                            Explore Features
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Highlights Card Column - Will be second on mobile -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4 p-md-5">
+                    <h5 class="fw-bold mb-3">Platform Highlights</h5>
+                    <ul class="text-muted mb-0 ps-3">
+                        <li class="mb-2">✔ School-wide announcements & posts</li>
+                        <li class="mb-2">✔ Student & teacher discussions</li>
+                        <li class="mb-2">✔ Classroom-based feeds</li>
+                        <li class="mb-2">✔ Direct messaging</li>
+                        <li>✔ Safe & private school network</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-3">Communication Made Academic</h2>
+            <p class="fs-5 text-muted">
+                All interactions stay focused, professional, and school-approved.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100">
+                    <div class="icon-box mx-auto mx-md-0">
+                        <i class='bx bx-news'></i>
+                    </div>
+                    <h5 class="text-center text-md-start">Live School Feed</h5>
+                    <p class="text-muted text-center text-md-start">
+                        Teachers and administrators post announcements,
+                        updates, and academic content in real time.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100">
+                    <div class="icon-box mx-auto mx-md-0">
+                        <i class='bx bx-chat'></i>
+                    </div>
+                    <h5 class="text-center text-md-start">Discussions & Comments</h5>
+                    <p class="text-muted text-center text-md-start">
+                        Students engage through comments, replies,
+                        and classroom discussions — just like social media.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100">
+                    <div class="icon-box mx-auto mx-md-0">
+                        <i class='bx bx-envelope'></i>
+                    </div>
+                    <h5 class="text-center text-md-start">Private Messaging</h5>
+                    <p class="text-muted text-center text-md-start">
+                        Secure one-on-one messaging between students
+                        and teachers within school boundaries.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4">Why Oniyon Exists</h2>
+                <p class="fs-5 text-muted">
+                    Traditional social media isn't built for education.
+                    Oniyon creates a focused digital space where learning,
+                    communication, and collaboration happen safely.
+                </p>
+                <p class="fs-5 text-muted">
+                    Every interaction is tied to real classrooms,
+                    real teachers, and real academic purpose.
+                </p>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-card p-4 p-md-5">
+                    <h6 class="fw-bold mb-3 accent">Core Principles</h6>
+                    <ul class="text-muted mb-0 ps-3">
+                        <li class="mb-1">✔ School-controlled environment</li>
+                        <li class="mb-1">✔ Verified student & teacher accounts</li>
+                        <li class="mb-1">✔ No ads, no distractions</li>
+                        <li class="mb-1">✔ Academic-first communication</li>
+                        <li>✔ Privacy & moderation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-5 text-center">
+    <div class="container">
+        <p class="mb-0">© 2025 Oniyon. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            if (navbarCollapse.classList.contains('show')) {
+                const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                bsCollapse.hide();
+            }
+        });
+    });
+    
+    // Add smooth scroll offset for fixed navbar
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if(targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                const offset = 80;
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
